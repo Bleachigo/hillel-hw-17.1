@@ -12,6 +12,9 @@
     />
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <style type="text/tailwindcss">
+      /* * { */
+      /*   outline: 1px solid; */
+      /* } */
       @theme {
         --font-raleway: Raleway, sans-serif;
         --text-ticker: 32px;
@@ -27,14 +30,14 @@
         --breakpoint-2xl: 92.5rem;
       }
       body {
-        @apply font-raleway text-second-dark;
+        @apply font-raleway text-second-dark lining-nums;
       }
       h1 {
         @apply text-[38px] font-medium;
         @apply lg:text-[65px];
       }
       h2 {
-        @apply text-[28px] font-normal;
+        @apply text-[28px] font-normal leading-none;
         @apply lg:text-[42px];
       }
       h3 {
@@ -49,17 +52,30 @@
         @apply text-base font-normal leading-[1.5];
         @apply lg:text-2xl leading-none;
       }
+      section {
+        @apply py-[50px];
+        @apply lg:py-[40px];
+      }
+      .hero {
+        @apply pt-[112px] pb-[40px];
+        @apply lg:pt-[240px] pb-[35px];
+      }
       summary::-webkit-details-marker {
         display: none;
       }
-      button {
+      button,
+      a {
         @apply cursor-pointer;
+      }
+      .container {
+        @apply px-[20px] mx-auto;
       }
       .text-20 {
         @apply text-base leading-[1.5];
         @apply lg:text-xl;
       }
-      .text-18 {
+      .text-18,
+      .numbers-list li p {
         @apply text-base leading-[1.5];
         @apply lg:text-lg;
       }
@@ -94,7 +110,7 @@
     <header
       class="absolute z-5 left-[50%] -translate-x-[50%] w-full pt-[10px] flex items-center flex-wrap"
     >
-      <div class="container mx-auto px-[20px]">
+      <div class="container">
         <div
           class="w-full flex items-center lg:border-b-second-dark lg:border-b-[1px] pb-[10px] mb-[12px]"
         >
@@ -150,7 +166,7 @@
             </li>
           </ul>
           <address
-            class="hidden lg:flex mr-[30px] xl:mr-[40px] not-italic lining-nums text-base lg:text-lg leading-[1.5]"
+            class="hidden lg:flex mr-[30px] xl:mr-[40px] not-italic text-base lg:text-lg leading-[1.5]"
           >
             <a
               href="tel:+34641352251"
@@ -508,9 +524,9 @@
     </header>
     <main>
       <section
-        class="relative pt-[112px] lg:pt-[240px] overflow-x-hidden overflow-y-clip bg-[url(./img/hug.svg)] bg-no-repeat bg-[auto_300px] md:bg-contain bg-[center_top_60px] sm:bg-[center_top_80px] xl:bg-[center_top_1px]"
+        class="hero relative overflow-x-hidden overflow-y-clip bg-[url(./img/hug.svg)] bg-no-repeat bg-[auto_300px] md:bg-contain bg-[center_top_60px] sm:bg-[center_top_80px] xl:bg-[center_top_1px]"
       >
-        <div class="container px-[20px] mx-auto text-center">
+        <div class="container text-center">
           <h1 class="mb-[10px]">Українська Асоціація &laquoДжерело&raquo</h1>
           <p class="text-20 max-w-[535px] mb-[35px] mx-auto">
             Розвиток та підтримка української діаспори в Каталонії, Іспанії з
@@ -525,12 +541,12 @@
             >
               Зв’язатись
             </button>
-            <button
-              type="button"
+            <a
+              href="#"
               class="w-full xs:w-[350px] py-[15px] rounded-full bg-main-yellow hover:bg-second-yellow transition-colors duration-300 ease-in-out"
             >
               Підтримати
-            </button>
+            </a>
           </div>
         </div>
         <ul
@@ -547,8 +563,8 @@
           <li>Допомагаємо</li>
         </ul>
       </section>
-      <section class="pt-[74px] pb-[40px] xs:pb-[55px]">
-        <div class="container px-[20px] mx-auto">
+      <section class="pt-[45px] pb-[50px] xs:pb-[55px]">
+        <div class="container">
           <h2 class="text-center mb-[20px] lg:mb-[30px]">
             Хто ми та що робимо
           </h2>
@@ -568,7 +584,7 @@
               </h3>
             </div>
             <div
-              class="flex flex-col gap-[32px] lg:justify-between lg:self-stretch"
+              class="flex flex-col gap-[32px] lg:justify-between lg:self-stretch text-18"
             >
               <p>
                 Ольга Дзюбан заснувала Асоціацію «Джерело» у 2012 році задля
@@ -596,7 +612,7 @@
               <h2 class="mb-[30px]">
                 Основними цілями діяльності Асоціації є:
               </h2>
-              <ul class="main-targets space-y-[15px]">
+              <ul class="main-targets space-y-[15px] text-20">
                 <li>
                   <span></span>
                   <p>
@@ -661,16 +677,143 @@
         </div>
       </section>
 
-      <section></section>
-      <section></section>
-      <section></section>
-      <section></section>
-      <section></section>
-      <section></section>
-      <section></section>
-      <section></section>
-      <section></section>
-      <section></section>
+      <section>
+        <div class="container px-[20px] mx-auto">
+          <h2 class="text-center mb-[30px]">
+            Асоціація &laquo;Джерело&raquo; у цифрах
+          </h2>
+          <div
+            class="flex flex-col lg:flex-row items-center gap-[20px] mb-[60px]"
+          >
+            <p class="flex-1 text-18">
+              Станом на 01.09.2022 Гуманітарним Центром Асоціації надано
+              допомогу понад 1 тисячі українських сімей, які тимчасово
+              переміщені в Іспанію внаслідок війни в Україні. Також Центром
+              видано 1593 продуктових наборів. Асоціацією організовані курси
+              іспанської мови, які регулярно відвідує 70 українських біженців. З
+              жовтня заплановано відкриття курсів з вивчення іспанської мови для
+              абітурієнтів, що вступатимуть до іспанських вишів.
+            </p>
+            <h3 class="flex-1">
+              Щодня послугами Гуманітарного центру Асоціації користуються
+              всередньому 50 сімей
+            </h3>
+          </div>
+          <ul
+            class="numbers-list grid grid-cols-3 gap-x-[35px] md:gap-x-[90px] xl:gap-x-[150px] sm:gap-y-[55px] lg:gap-y-[77px] w-full lg:max-w-[85%] mx-auto mb-[60px]"
+          >
+            <li>
+              <h2>10 років</h2>
+              <p>активної роботи в Іспанії</p>
+            </li>
+            <li>
+              <h2>70+</h2>
+              <p>культурних подій</p>
+            </li>
+            <li>
+              <h2>понад 150 тонн</h2>
+              <p>зібраної гуманітарної допомоги для України</p>
+            </li>
+            <li>
+              <h2>40 000€</h2>
+              <p>перераховано для допомоги Україні (ЗСУ, цивільне населення)</p>
+            </li>
+            <li>
+              <h2>понад 100</h2>
+              <p>волонтерів залучили до допомоги</p>
+            </li>
+            <li>
+              <h2>3 освітніх проєкти</h2>
+              <p>заснували у Барселоні</p>
+            </li>
+            <li>
+              <h2>понад 2500</h2>
+              <p>продуктових наборів</p>
+            </li>
+            <li>
+              <h2>майже 100</h2>
+              <p>людей відвідує курси</p>
+            </li>
+            <li>
+              <h2>25 осіб</h2>
+              <p>навчаються на курсах для абітурієнтів</p>
+            </li>
+          </ul>
+          <div class="flex gap-[30px]">
+            <div class="flex-1">
+              <iframe
+                class="rounded-[15px] w-full h-full"
+                src="https://www.youtube.com/embed/lAyWhJ6tr9E?si=myWWP_yjc3z5Mj5b"
+                title="YouTube video player"
+                frameborder="0"
+                allow="
+                  accelerometer;
+                  autoplay;
+                  clipboard-write;
+                  encrypted-media;
+                  gyroscope;
+                  picture-in-picture;
+                  web-share;
+                "
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <div class="flex flex-col gap-[15px] flex-1">
+              <h3>
+                Про наші плани на майбутнє розповідає засновниця Асоціації Ольга
+                Дзюбан
+              </h3>
+              <div class="text-20">
+                <p>
+                  Асоціація втілює у життя культурні, освітні, гуманітарні
+                  проєкти, залучаючи кошти меценатів та фондів, спираючись на
+                  підтримку небайдужих людей, створюючи коло однодумців.
+                </p>
+                <p>
+                  Ми надихаємо на створення нових сучасних проєктів, які
+                  спрямовані на популяризацію та розвиток української культури
+                  та мистецтва. Звітуємо перед членами та меценатами, залучаємо
+                  нових партнерів, маємо великі плани.
+                </p>
+                <p>
+                  За сутністю асоціація «Джерело» е організацією парасолькового
+                  типу.
+                </p>
+              </div>
+              <div
+                class="flex gap-[15px] text-xl lg:text-2xl text-center leading-none"
+              >
+                <a
+                  href="#"
+                  class="w-full xs:max-w-[350px] py-[15px] rounded-full bg-main-yellow hover:bg-second-yellow transition-colors duration-300 ease-in-out"
+                >
+                  Підтримати
+                </a>
+                <a
+                  href="path/to/file.pdf"
+                  download
+                  class="w-full xs:max-w-[350px] py-[15px] border-1 rounded-full hover:border-main-blue hover:text-main-blue transition-colors duration-300 ease-in-out"
+                  >Звіти</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section>
+        <div class="container px-[20px] mx-auto">
+          <h2>Нашi проекти</h2>
+        </div>
+      </section>
+      <section><div class="container px-[20px] mx-auto"></div></section>
+      <section><div class="container px-[20px] mx-auto"></div></section>
+      <section><div class="container px-[20px] mx-auto"></div></section>
+      <section><div class="container px-[20px] mx-auto"></div></section>
+      <section><div class="container px-[20px] mx-auto"></div></section>
+      <section><div class="container px-[20px] mx-auto"></div></section>
+      <section><div class="container px-[20px] mx-auto"></div></section>
+      <section><div class="container px-[20px] mx-auto"></div></section>
     </main>
     <footer></footer>
   </body>
