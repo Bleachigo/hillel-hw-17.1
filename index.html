@@ -33,15 +33,18 @@
         @apply font-raleway text-second-dark lining-nums;
       }
       h1 {
-        @apply text-[38px] font-medium;
+        @apply text-[27px] font-medium leading-none;
+        @apply sm:text-[38px];
         @apply lg:text-[65px];
       }
       h2 {
-        @apply text-[28px] font-normal leading-none;
+        @apply text-[25px] font-normal leading-none;
+        @apply sm:text-[28px];
         @apply lg:text-[42px];
       }
       h3 {
-        @apply text-2xl font-bold leading-[1.3];
+        @apply text-[20px] font-bold leading-[1.3];
+        @apply lg:text-2xl;
         @apply lg:text-3xl;
       }
       h4 {
@@ -53,12 +56,16 @@
         @apply lg:text-2xl leading-none;
       }
       section {
-        @apply py-[50px];
-        @apply lg:py-[40px];
+        @apply py-[40px];
+        @apply lg:py-[50px];
       }
       .hero {
         @apply pt-[112px] pb-[40px];
-        @apply lg:pt-[240px] pb-[35px];
+        @apply lg:pt-[240px] lg:pb-[35px];
+      }
+      .about-us {
+        @apply py-[40px];
+        @apply lg:pt-[35px] lg:pb-[50px];
       }
       summary::-webkit-details-marker {
         display: none;
@@ -231,7 +238,7 @@
           </details>
           <button
             type="button"
-            class="lg:hidden cursor-pointer"
+            class="lg:hidden cursor-pointer ml-auto"
             popovertarget="main-menu"
           >
             <svg class="stroke-second-dark stroke-1 w-[40px] h-[40px]">
@@ -528,12 +535,12 @@
       >
         <div class="container text-center">
           <h1 class="mb-[10px]">Українська Асоціація &laquoДжерело&raquo</h1>
-          <p class="text-20 max-w-[535px] mb-[35px] mx-auto">
+          <p class="text-20 max-w-[535px] mb-[15px] lg:mb-[35px] mx-auto">
             Розвиток та підтримка української діаспори в Каталонії, Іспанії з
             2012 року
           </p>
           <div
-            class="text-xl lg:text-2xl leading-none mb-[32px] xs:mb-[110px] flex flex-wrap xs:justify-center gap-[10px] md:gap-[20px]"
+            class="text-xl lg:text-2xl leading-none mb-[32px] lg:mb-[110px] flex flex-wrap xs:justify-center gap-[10px] md:gap-[20px]"
           >
             <button
               type="button"
@@ -563,7 +570,7 @@
           <li>Допомагаємо</li>
         </ul>
       </section>
-      <section class="pt-[45px] pb-[50px] xs:pb-[55px]">
+      <section class="about-us">
         <div class="container">
           <h2 class="text-center mb-[20px] lg:mb-[30px]">
             Хто ми та що робимо
@@ -584,7 +591,7 @@
               </h3>
             </div>
             <div
-              class="flex flex-col gap-[32px] lg:justify-between lg:self-stretch text-18"
+              class="flex flex-col gap-[30px] lg:justify-between lg:self-stretch text-18"
             >
               <p>
                 Ольга Дзюбан заснувала Асоціацію «Джерело» у 2012 році задля
@@ -608,11 +615,13 @@
       <section>
         <div class="container px-[20px] mx-auto">
           <div class="grid grid-cols-1 xl:grid-cols-[1fr_1fr] gap-[20px]">
-            <div class="p-[56px] bg-main-blue rounded-[30px] text-white">
-              <h2 class="mb-[30px]">
+            <div
+              class="p-[25px] lg:p-[56px] bg-main-blue rounded-[30px] text-white"
+            >
+              <h2 class="mb-[20px] lg:mb-[30px]">
                 Основними цілями діяльності Асоціації є:
               </h2>
-              <ul class="main-targets space-y-[15px] text-20">
+              <ul class="main-targets space-y-[10px] lg:space-y-[15px] text-20">
                 <li>
                   <span></span>
                   <p>
@@ -700,7 +709,7 @@
             </h3>
           </div>
           <ul
-            class="numbers-list grid grid-cols-3 gap-x-[35px] md:gap-x-[90px] xl:gap-x-[150px] sm:gap-y-[55px] lg:gap-y-[77px] w-full lg:max-w-[85%] mx-auto mb-[60px]"
+            class="numbers-list grid grid-cols-2 sm:grid-cols-3 gap-x-[40px] md:gap-x-[90px] xl:gap-x-[150px] gap-y-[30px] sm:gap-y-[55px] lg:gap-y-[77px] w-full lg:max-w-[85%] mx-auto mb-[60px]"
           >
             <li>
               <h2>10 років</h2>
@@ -739,10 +748,10 @@
               <p>навчаються на курсах для абітурієнтів</p>
             </li>
           </ul>
-          <div class="flex gap-[30px]">
+          <div class="flex flex-col md:flex-row gap-[20px] md:gap-[30px]">
             <div class="flex-1">
               <iframe
-                class="rounded-[15px] w-full h-full"
+                class="rounded-[15px] w-full h-full aspect-video"
                 src="https://www.youtube.com/embed/lAyWhJ6tr9E?si=myWWP_yjc3z5Mj5b"
                 title="YouTube video player"
                 frameborder="0"
